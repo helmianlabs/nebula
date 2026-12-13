@@ -1,14 +1,13 @@
 
 import { Nebula } from "./nebula.js";
 const neb = new Nebula();
-neb.node("agent", "agent", "Web agent");
-neb.node("siteguard", "shield", "SiteGuard");
-neb.node("veritas", "evidence", "Veritas");
-neb.node("guard", "approval", "Helmian Guard");
-neb.event("agent", "siteguard", "screened");
-neb.event("agent", "veritas", "evidence-check");
-neb.event("agent", "guard", "approval-request");
-neb.event("guard", "siteguard", "approved-write");
-console.log("Nebula demo: hottest nodes");
-for (const nd of neb.hottest()) console.log(` ${nd.label} (${nd.kind}) heat ${nd.heat}`);
-console.log(" edges touching agent:", neb.edges("agent").length);
+neb.node("nebula", "suite", "Nebula");
+for (const [id,label] of [["visitor","Visitor"],["agent","Web agent"],["site","Customer site"]])
+  neb.node(id, "actor", label);
+neb.event("visitor", "nebula", "injection-blocked");
+neb.event("visitor", "nebula", "secret-fishing-blocked");
+neb.event("agent", "nebula", "swarm-throttled");
+neb.event("nebula", "site", "approved-write");
+console.log("Nebula demo: attacks stopped");
+for (const e of neb.events) console.log(` ${e.from} -> ${e.to}  ${e.kind}`);
+console.log(" hottest:", neb.hottest(1)[0].label);
